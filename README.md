@@ -5,6 +5,8 @@ A classic Space Invaders arcade game clone built with Python and Pygame.
 ![Space Invaders](https://img.shields.io/badge/Python-3.8+-blue.svg)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
+![Game Screenshot](screenshot.png)
+
 ## Features
 
 - Classic arcade-style gameplay with authentic pixel art sprites
