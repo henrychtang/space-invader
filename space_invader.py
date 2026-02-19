@@ -462,7 +462,7 @@ class Game:
                     self.high_score = self.score
                 break
     
-    def draw(self):
+    def draw(self, save_screenshot=False):
         # Classic black background
         screen.fill(BLACK)
         
@@ -531,6 +531,10 @@ class Game:
             restart_rect = restart_text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2 + 70))
             screen.blit(restart_text, restart_rect)
         
+        # Save screenshot if requested
+        if save_screenshot:
+            pygame.image.save(screen, "screenshot.png")
+        
         pygame.display.flip()
     
     def run(self):
@@ -543,5 +547,20 @@ class Game:
         pygame.quit()
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "--screenshot":
+        # Generate a screenshot without running the interactive game loop
+        game = Game()
+        # Play a few frames to get a better game state
+        for _ in range(50):
+            game.update()
+            game.animation_timer += 1
+            if game.animation_timer >= 30:
+                game.animation_timer = 0
+                game.animation_frame = 1 - game.animation_frame
+        # Draw and save screenshot
+        game.draw(save_screenshot=True)
+        print("Screenshot saved to screenshot.png")
+    else:
         game = Game()
         game.run()
